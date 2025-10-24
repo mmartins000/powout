@@ -1,0 +1,12 @@
+{
+  "logFilePath": "power_events.log",
+  "enableMessaging": true,
+  "messagingMethod": "imessage",
+  "imessage": {
+    "contacts": ["user@icloud.com"]
+  },
+  "messages": {
+    "powerOutage": "Power Outage Alert! Your home is now running on battery power.",
+    "powerRestored": "Power Restored! Your home is back on AC power."
+  }
+}

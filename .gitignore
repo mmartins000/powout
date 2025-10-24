@@ -1,0 +1,33 @@
+# Power Outage Monitor - .gitignore
+
+# Compiled binary
+powout
+
+# Log files
+*.log
+*.out
+
+# Configuration backups
+config.json
+config.json.bak
+config.json.backup
+
+# macOS specific
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# OS generated files
+.directory
+.DocumentRevisions-V100
+.fseventsd
+.TemporaryItems
+.apdisk
+
+# Service files (if user creates custom ones)
+*~
+*.plist.local

@@ -1,7 +1,7 @@
 #!/bin/bash
 
 echo "Powout - Power Outage Monitor Service Uninstaller"
-echo "=========+++++++++==============================="
+echo "================================================="
 
 # Function to check if command exists
 command_exists() {
@@ -9,7 +9,7 @@ command_exists() {
 }
 
 # Default values
-SERVICE_NAME="${1:-com.user.poweroutmonitor}"
+SERVICE_NAME="${1:-com.user.powoutmonitor}"
 CONFIG_DIR="${2:-config.json}"
 
 echo -e "\nUninstallation Details:"

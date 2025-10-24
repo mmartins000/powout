@@ -23,8 +23,8 @@ echo -e "======================"
 read -p "Install for current user only? (y/n) [y]: " user_only
 user_only="${user_only:-y}"
 
-read -p "Service name? [com.user.poweroutmonitor]: " service_name
-service_name="${service_name:-com.user.poweroutmonitor}"
+read -p "Service name? [com.user.powoutmonitor]: " service_name
+service_name="${service_name:-com.user.powoutmonitor}"
 
 read -p "Binary file path? [powout]: " binary_path
 binary_path="${binary_path:-powout}"
@@ -103,7 +103,7 @@ cat > "$plist_path" << EOF
 <plist version="1.0">
 <dict>
 	<key>Label</key>
-	<string>com.user.poweroutmonitor</string>
+	<string>com.user.powoutmonitor</string>
     <key>ProgramArguments</key>
     <array>
         <string>$binary_path_expanded</string>

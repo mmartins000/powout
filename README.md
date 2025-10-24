@@ -44,20 +44,20 @@ For automatic startup and background monitoring:
 
 2. **Start the service**:
    ```bash
-   launchctl start com.user.poweroutmonitor
+   ./service.sh start
    ```
    or
    ```bash
-   ./start.sh
+   launchctl start com.user.powoutmonitor
    ```
 
 3. **Check status**:
    ```bash
-   launchctl list | grep poweroutmonitor
+   ./service.sh status
    ```
    or
    ```bash
-   ./check.sh
+   launchctl list | grep powoutmonitor
    ```
 
 4. **View logs**:
@@ -136,30 +136,43 @@ You can check `power_events.log` to see what's happening even if you don't have 
 ./uninstall_service.sh
 ```
 
-### Manual Service Control
+### Unified Service Manager
+
+Use the unified `service.sh` script for all service operations:
+
 ```bash
+# Show status
+./service.sh status
+
 # Start service
-launchctl start com.user.poweroutmonitor
-or
-./start.sh
+./service.sh start
 
 # Stop service
-launchctl stop com.user.poweroutmonitor
-or
-./stop.sh
+./service.sh stop
 
 # Restart service
-launchctl stop com.user.poweroutmonitor && launchctl start com.user.poweroutmonitor
-or
-./restart.sh
+./service.sh restart
 
-# Check if running
-launchctl list | grep poweroutmonitor
-or
-./check.sh
+# Show help
+./service.sh help
+```
 
-# View logs
-tail -f ~/power_events.log
+### Direct launchctl commands (if needed)
+
+```bash
+# Start service
+launchctl start com.user.powoutmonitor
+
+# Stop service
+launchctl stop com.user.powoutmonitor
+
+# Check status
+launchctl list | grep powoutmonitor
+```
+
+### View logs
+```bash
+tail -f power_events.log
 ```
 
 ## Project Structure
@@ -168,12 +181,9 @@ tail -f ~/power_events.log
 powout/
 ├── powout.swift          # Main Swift source code
 ├── config.json.example   # Example configuration file (rename and edit values)
+├── service.sh            # Unified service manager script
 ├── install_service.sh    # Service installation script
 ├── uninstall_service.sh  # Service removal script
-├── start.sh              # Manual start script
-├── stop.sh               # Manual stop script
-├── restart.sh            # Manual restart script
-├── check.sh              # Status check script
 ├── compile.sh            # Compilation script for Swift
 ├── power_events.log      # Log file (created automatically)
 ├── .gitignore            # Git ignore rules
@@ -197,7 +207,7 @@ powout/
 1. **Check Swift**: Verify `swiftc` is installed: `which swiftc`
 2. **File permissions**: Ensure scripts are executable: `chmod +x *.sh`
 3. **Console errors**: Check Console.app for launchd errors
-4. **Load manually**: Try `launchctl load Library/LaunchAgents/com.user.poweroutmonitor.plist`
+4. **Load manually**: Try `launchctl load Library/LaunchAgents/com.user.powoutmonitor.plist`
 
 ### Common Issues
 - **Permission denied**: Run install script with appropriate privileges
